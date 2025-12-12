@@ -1,0 +1,15 @@
+# Dependencias
+backend/node_modules/
+frontend/node_modules/
+
+# Builds
+frontend/dist/
+backend/dist/
+
+# Entornos
+backend/.env
+frontend/.env
+
+# Otros
+.DS_Store
+.vscode/

@@ -1,0 +1,27 @@
+{
+  "name": "final-project-backend",
+  "version": "1.0.0",
+  "description": "Backend API for the Desarrollo Web final exam. Implements authentication, project management, portfolio showcase and client management using Node.js, Express and MongoDB.",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
+  },
+  "keywords": [
+    "express",
+    "mongodb",
+    "api",
+    "portfolio",
+    "trello"
+  ],
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-validator": "^6.15.0",
+    "jsonwebtoken": "^9.0.0",
+    "mongoose": "^7.6.1"
+  }
+}

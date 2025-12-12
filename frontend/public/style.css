@@ -1,0 +1,480 @@
+/* Estilos globales para la aplicación.
+   Definimos variables CSS, estilos de navegación, landing de portafolio,
+   tarjetas de proyectos, listado de clientes, formularios de autenticación
+   y tablas del panel. Estos estilos se pueden personalizar para extender la
+   identidad visual del portafolio de Desarrollo Web. */
+
+:root {
+  --bg-body: #f5f5f7;
+  --bg-card: #ffffff;
+  --bg-header: #0f172a;
+  --primary: #2563eb;
+  --primary-soft: #dbeafe;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --border-soft: #e5e7eb;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.14);
+  --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #eff6ff 0, #f5f5f7 45%, #f9fafb 100%);
+  color: var(--text-main);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: linear-gradient(to right, #1d4ed8, #0f172a);
+  color: #f9fafb;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.navbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.navbar-logo {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  font-size: 1.05rem;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.95rem;
+}
+
+.navbar-link {
+  opacity: 0.85;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.navbar-link-active {
+  opacity: 1;
+  border-bottom-color: #bfdbfe;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.btn-small {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: rgba(15, 23, 42, 0.2);
+  color: #e5e7eb;
+  cursor: pointer;
+}
+
+.btn-primary {
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(to right, #2563eb, #7c3aed);
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+/* CONTENEDOR GENERAL */
+
+.app-main {
+  max-width: 1100px;
+  margin: 1.75rem auto 3rem;
+  padding: 0 1.5rem;
+}
+
+/* PORTAFOLIO */
+
+.portfolio-hero {
+  background: radial-gradient(circle at top left, #eff6ff 0, #ffffff 40%, #f9fafb 100%);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.75rem 1.5rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  margin-bottom: 1.5rem;
+}
+
+.portfolio-kicker {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #6b7280;
+  margin-bottom: 0.3rem;
+}
+
+.portfolio-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.portfolio-subtitle {
+  margin-top: 0.4rem;
+  color: var(--text-muted);
+  max-width: 650px;
+  font-size: 0.95rem;
+}
+
+.portfolio-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+
+.tab-pill {
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: #ffffff;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: #4b5563;
+}
+
+.tab-pill-active {
+  background: var(--primary-soft);
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+  font-weight: 500;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.4rem;
+  margin-top: 1.4rem;
+}
+
+.card-project {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.1rem 1rem;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card-project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.card-project-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.badge-section {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid #c7d2fe;
+  background: #eef2ff;
+  color: #4338ca;
+  white-space: nowrap;
+}
+
+.card-project-description {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.card-project-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.4rem;
+}
+
+.pill-tech {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.pill-tech-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #22c55e;
+}
+
+.link-mini {
+  font-size: 0.8rem;
+  color: #2563eb;
+}
+
+.portfolio-empty {
+  margin-top: 1.3rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* CLIENTES LIST */
+
+.clients-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.1fr);
+  gap: 1.5rem;
+}
+
+.card-generic {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem 1.5rem;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.card-generic-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.card-generic-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.client-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.client-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background-size: cover;
+  background-position: center;
+  background-color: #e5e7eb;
+}
+
+.client-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.client-description {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* AUTH FORMS */
+
+.auth-wrapper {
+  max-width: 420px;
+  margin: 2.7rem auto 0;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.75rem 1.5rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.auth-title {
+  text-align: center;
+  font-size: 1.35rem;
+  margin-bottom: 0.3rem;
+}
+
+.auth-subtitle {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1.3rem;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.auth-label {
+  font-size: 0.82rem;
+  color: #4b5563;
+}
+
+.auth-input {
+  border-radius: 999px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border-soft);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.auth-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.16);
+}
+
+.auth-error {
+  font-size: 0.8rem;
+  color: #b91c1c;
+  margin-bottom: 0.7rem;
+}
+
+.auth-footer-text {
+  text-align: center;
+  margin-top: 0.9rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* DASHBOARD / TABLAS */
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.dashboard-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.dashboard-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.table-wrapper {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.2rem;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  overflow-x: auto;
+}
+
+table.app-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.app-table thead tr {
+  background: #f9fafb;
+}
+
+.app-table th,
+.app-table td {
+  padding: 0.55rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.app-table th {
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.status-pill {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+
+.status-pendiente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-en_progreso {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-completado {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.tag-xs {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+/* RESPONSIVE SIMPLE */
+
+@media (max-width: 768px) {
+  .navbar-inner {
+    padding-inline: 1rem;
+  }
+  .app-main {
+    padding-inline: 1rem;
+    margin-top: 1.2rem;
+  }
+  .clients-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
